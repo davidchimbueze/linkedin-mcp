@@ -1,5 +1,5 @@
 [project]
-name = "linkedin-mcp"
+name = "davidchimbueze-linkedin-mcp"
 version = "0.2.0"
 description = "Universal LinkedIn MCP Server operating strictly within an authenticated user's account"
 readme = "README.md"

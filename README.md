@@ -211,3 +211,5 @@ uv run python -m unittest discover tests
 
 * See [CHANGELOG.md](CHANGELOG.md) for release notes (`v0.2.0` and earlier).
 * Licensed under the [MIT License](LICENSE). Authored by [Chimbueze (David) Okoroji](https://github.com/davidchimbueze).
+
+<!-- mcp-name: io.github.davidchimbueze/linkedin-mcp -->
