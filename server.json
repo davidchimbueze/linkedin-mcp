@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-07-09/server.schema.json",
+  "name": "io.github.davidchimbueze/linkedin-mcp",
+  "title": "Universal LinkedIn MCP Server",
+  "description": "39-tool LinkedIn MCP server using local Chrome stealth automation, Fernet-encrypted session storage, daily rate limits, dry_run previews, and /in/me account-boundary guardrails.",
+  "repository": {
+    "url": "https://github.com/davidchimbueze/linkedin-mcp",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "linkedin-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

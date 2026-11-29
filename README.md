@@ -4,6 +4,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Tools: 39](https://img.shields.io/badge/tools-39%20available-green.svg)](#available-mcp-tools-39-tools)
 [![CI](https://github.com/davidchimbueze/linkedin-mcp/actions/workflows/ci.yml/badge.svg)](https://github.com/davidchimbueze/linkedin-mcp/actions/workflows/ci.yml)
+[![Glama MCP Server](https://glama.ai/mcp/servers/davidchimbueze/linkedin-mcp/badges/score.svg)](https://glama.ai/mcp/servers/davidchimbueze/linkedin-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 A Model Context Protocol (MCP) server that connects AI assistants (Claude, Grok, Cursor, Windsurf, Antigravity) to your LinkedIn account using your local Google Chrome browser, encrypted session storage, and strict `/in/me` account-boundary guardrails.
