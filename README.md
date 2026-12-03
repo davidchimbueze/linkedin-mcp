@@ -7,6 +7,8 @@
 [![Glama MCP Server](https://glama.ai/mcp/servers/davidchimbueze/linkedin-mcp/badges/score.svg)](https://glama.ai/mcp/servers/davidchimbueze/linkedin-mcp)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
+[![Universal LinkedIn MCP server](https://mcprush.com/badge/universal-linkedin-mcp/card.svg)](https://mcprush.com/to/universal-linkedin-mcp?ref=badge)
+
 A Model Context Protocol (MCP) server that connects AI assistants (Claude, Grok, Cursor, Windsurf, Antigravity) to your LinkedIn account using your local Google Chrome browser, encrypted session storage, and strict `/in/me` account-boundary guardrails.
 
 ---
