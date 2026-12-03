@@ -1,6 +1,6 @@
 [project]
 name = "davidchimbueze-linkedin-mcp"
-version = "0.2.0"
+version = "0.2.1"
 description = "Universal LinkedIn MCP Server operating strictly within an authenticated user's account"
 readme = "README.md"
 requires-python = ">=3.10"

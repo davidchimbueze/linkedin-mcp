@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1] - 2026-12-03
+
+### Fixed & Added
+- **Job Search SDUI Support:** Updated `selectors.py` and `jobs.py` to support LinkedIn's new `/jobs/search-results/` SDUI layout while keeping legacy selectors as fallbacks.
+- **Desktop Agent Skill:** Added `SKILL.md` for desktop MCP workflows and safety guardrails.
+- **Automated PyPI Publishing:** Added `.github/workflows/publish-pypi.yml` for tag-triggered (`v*`) Trusted Publishing to PyPI.
+
 ## [0.2.0] - 2026-11-27
 
 ### New Features (9 New Tools — 39 Total)
