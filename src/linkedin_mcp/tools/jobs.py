@@ -85,24 +85,54 @@ async def search_jobs(
         await human_scroll(page, scrolls=2, distance=350)
 
         jobs: List[Dict[str, str]] = []
+        seen_urls: set[str] = set()
         cards = page.locator(", ".join(SELECTORS["job_search_cards"]))
         total = await cards.count()
 
-        for i in range(min(total, limit)):
+        for i in range(total):
+            if len(jobs) >= limit:
+                break
             card = cards.nth(i)
             try:
+                title = ""
+                company = ""
+                job_location = ""
+                job_url = ""
+
                 link_elem = card.locator("a.job-card-container__link, a[href*='/jobs/view/']").first
-                title = (await link_elem.inner_text()).strip().split("\n")[0] if await link_elem.count() > 0 else ""
-                href = await link_elem.get_attribute("href") if await link_elem.count() > 0 else ""
-                job_url = f"https://www.linkedin.com{href.split('?')[0]}" if href and href.startswith("/") else (href or "").split("?")[0]
+                if await link_elem.count() > 0:
+                    title = (await link_elem.inner_text()).strip().split("\n")[0]
+                    href = await link_elem.get_attribute("href") or ""
+                    job_url = f"https://www.linkedin.com{href.split('?')[0]}" if href.startswith("/") else href.split("?")[0]
 
-                company_elem = card.locator(".job-card-container__primary-description, .artdeco-entity-lockup__subtitle").first
-                company = (await company_elem.inner_text()).strip() if await company_elem.count() > 0 else ""
+                    company_elem = card.locator(".job-card-container__primary-description, .artdeco-entity-lockup__subtitle").first
+                    company = (await company_elem.inner_text()).strip() if await company_elem.count() > 0 else ""
 
-                loc_elem = card.locator(".job-card-container__metadata-wrapper li, .artdeco-entity-lockup__caption").first
-                job_location = (await loc_elem.inner_text()).strip() if await loc_elem.count() > 0 else ""
+                    loc_elem = card.locator(".job-card-container__metadata-wrapper li, .artdeco-entity-lockup__caption").first
+                    job_location = (await loc_elem.inner_text()).strip() if await loc_elem.count() > 0 else ""
+                else:
+                    # LinkedIn SDUI (/jobs/search-results/) card fallback
+                    comp_elem = card.locator("[componentkey^='job-card-component-ref-']").first
+                    comp_key = await comp_elem.get_attribute("componentkey") if await comp_elem.count() > 0 else ""
+                    job_id = (comp_key or "").removeprefix("job-card-component-ref-").strip()
+                    if job_id.isdigit():
+                        job_url = f"https://www.linkedin.com/jobs/view/{job_id}/"
 
-                if title and job_url:
+                    p_elems = card.locator("p")
+                    p_count = await p_elems.count()
+                    if p_count > 0:
+                        raw_title = (await p_elems.nth(0).inner_text()).strip()
+                        title_lines = [ln.strip() for ln in raw_title.splitlines() if ln.strip()]
+                        title = title_lines[-1] if title_lines else ""
+                        if title.startswith("Selected, "):
+                            title = title[len("Selected, "):].strip()
+                    if p_count > 1:
+                        company = (await p_elems.nth(1).inner_text()).strip()
+                    if p_count > 2:
+                        job_location = (await p_elems.nth(2).inner_text()).strip()
+
+                if title and job_url and job_url not in seen_urls:
+                    seen_urls.add(job_url)
                     jobs.append({
                         "title": title,
                         "company": company,

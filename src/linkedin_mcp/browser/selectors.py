@@ -49,6 +49,7 @@ SELECTORS = {
         "li.jobs-search-results__list-item",
         "div.job-card-container",
         "li[data-occludable-job-id]",
+        "[data-testid='lazy-column'] > div[data-display-contents='true']",
     ],
     "company_about_section": [
         "section.org-about-module",
